@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8"><title>登录</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head><body class="center-screen">
+<div class="login-card">
+  <h2>System Login</h2>
+  <input id="username" placeholder="用户名" />
+  <input id="password" type="password" placeholder="密码" />
+  <button onclick="login()">登 录</button>
+  <div id="err" class="err"></div>
+</div>
+<script>
+async function login(){
+  const r = await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({username:username.value,password:password.value})});
+  const d = await r.json();
+  if(r.ok) location.href = d.is_admin ? '/' : '/view.html';
+  else err.textContent = d.error;
+}
+document.getElementById('password').addEventListener('keypress',e=>e.key==='Enter'&&login());
+</script>
+</body></html>

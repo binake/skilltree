@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8"><title>技能树展示</title>
+<script src="https://cdn.jsdelivr.net/npm/@antv/g6@4.8.24/dist/g6.min.js"></script>
+<link rel="stylesheet" href="/static/css/app.css">
+</head><body>
+<div class="topbar">
+  <h1 id="treeName">技能树</h1>
+  <div class="toolbar">
+    <span id="userInfo"></span>
+    <select id="treeSelect"><option value="">-- 选择技能树 --</option></select>
+    <div class="mode-toggle">
+      <button id="btnPointer" class="active" onclick="setMode('pointer')">🖱 V 指针</button>
+      <button id="btnHand" onclick="setMode('hand')">✋ H 抓手</button>
+    </div>
+    <button onclick="logout()">登出</button>
+  </div>
+</div>
+<div id="container"></div>
+
+
+
+<script src="/static/js/g6-view.js"></script>
+</body></html>

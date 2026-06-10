@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="UTF-8"><title>大屏看板</title>
+<link rel="stylesheet" href="/static/css/app.css">
+</head><body>
+<div class="topbar">
+  <h1>📊 学习进度大屏</h1>
+  <div class="toolbar">
+    <a href="/">技能树管理</a>
+    <a href="/view.html">技能树展示</a>
+    <a href="#" onclick="logout()">退出</a>
+  </div>
+</div>
+<div class="dashboard">
+  <div class="metrics" id="metrics"></div>
+  <div class="panel">
+    <h3>各组进度</h3>
+    <div id="groups"></div>
+  </div>
+</div>
+<script src="/static/js/dashboard.js"></script>
+</body></html>
